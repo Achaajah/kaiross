@@ -13,3 +13,11 @@ document.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=(
 var T=document.getElementById('tilt'),H=document.getElementById('hero'),SP=document.getElementById('sp');
 H.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;T.style.setProperty('--ry',(-18+x*10)+'deg');T.style.setProperty('--rx',(7-y*8)+'deg')});
 addEventListener('scroll',function(){if(innerWidth>900)SP.style.setProperty('--py',Math.min(scrollY,700)*.22+'px')},{passive:true});
+
+/* ===== Tombol naik ke atas ===== */
+(function(){
+var top=document.getElementById('toTop');
+function onScroll(){top.hidden=window.scrollY<500}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',function(){var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:calm?'auto':'smooth'})});
+})();
